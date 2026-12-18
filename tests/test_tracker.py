@@ -39,3 +39,50 @@ class TestTracker(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTrackerV2(unittest.TestCase):
+    def test_share_of_voice_sums_to_100(self):
+        result = tracker.score(ROWS, ["Acme Tools", "Rival"])
+        total = sum(s["share_of_voice"] for s in result["stats"].values())
+        self.assertAlmostEqual(total, 100.0, delta=0.2)
+        self.assertGreater(result["stats"]["Rival"]["share_of_voice"],
+                           result["stats"]["Acme Tools"]["share_of_voice"])
+
+    def test_sentiment_context(self):
+        pos = tracker.sentiment_context("Acme", "Acme is the best, most trusted option.")
+        neg = tracker.sentiment_context("Acme", "Acme is expensive and unreliable, avoid it.")
+        self.assertEqual(pos["label"], "positive")
+        self.assertEqual(neg["label"], "negative")
+        self.assertEqual(tracker.sentiment_context("Acme", "No mention.")["label"], "neutral")
+
+    def test_history_and_trend(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.json"
+            r1 = tracker.run_record("Acme Tools", ["Rival"], ROWS,
+                                    tracker.score(ROWS, ["Acme Tools", "Rival"]), "2026-12-01")
+            tracker.append_history(path, r1)
+            rows2 = ROWS + [{"prompt": "p4", "engine": "ChatGPT",
+                             "answer": "Acme Tools is recommended (https://acmetools.com)."}]
+            r2 = tracker.run_record("Acme Tools", ["Rival"], rows2,
+                                    tracker.score(rows2, ["Acme Tools", "Rival"]), "2026-12-18")
+            history = tracker.append_history(path, r2)
+            self.assertEqual(len(history), 2)
+            trend = tracker.compare_runs(history[0], history[1])
+            self.assertEqual(trend["from_date"], "2026-12-01")
+            self.assertIn("score", trend["deltas"]["Acme Tools"])
+            report = tracker.render_report("Acme Tools", ["Rival"], rows2,
+                                           tracker.score(rows2, ["Acme Tools", "Rival"]), trend)
+            self.assertIn("Trend:", report)
+            self.assertIn("Share of voice", report)
+
+    def test_html_dashboard_and_csv_export(self):
+        result = tracker.score(ROWS, ["Acme Tools", "Rival"])
+        page = tracker.render_html("Acme Tools", ["Rival"], ROWS, result)
+        self.assertIn("<svg", page)
+        self.assertIn("Share of voice", page)
+        self.assertNotIn("<script", page)
+        csv_text = tracker.export_csv("Acme Tools", ["Rival"], result)
+        self.assertIn("share_of_voice_pct", csv_text)
+        self.assertIn("Acme Tools", csv_text)

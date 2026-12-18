@@ -1,0 +1,4 @@
+name,score,mention_rate_pct,citation_rate_pct,mentions,answers_with_mention,citations,share_of_voice_pct,sentiment_label,positive_contexts,negative_contexts,neutral_contexts
+Vector Insight Global,48.6,57.1,28.6,4,4,2,26.7,positive,2,0,2
+HubSpot,78.6,100.0,28.6,7,7,2,46.7,positive,3,0,4
+Semrush,44.3,57.1,14.3,4,4,1,26.7,positive,2,0,2

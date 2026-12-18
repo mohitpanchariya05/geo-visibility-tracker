@@ -1,0 +1,158 @@
+[
+  {
+    "date": "2026-12-11",
+    "brand": "Vector Insight Global",
+    "competitors": [
+      "HubSpot",
+      "Semrush"
+    ],
+    "answers": 6,
+    "stats": {
+      "Vector Insight Global": {
+        "mentions": 3,
+        "answers_with_mention": 3,
+        "citations": 1,
+        "mention_rate": 50.0,
+        "citation_rate": 16.7,
+        "score": 40.0,
+        "sentiment": {
+          "positive": 1,
+          "negative": 0,
+          "neutral": 2
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 23.1
+      },
+      "HubSpot": {
+        "mentions": 6,
+        "answers_with_mention": 6,
+        "citations": 1,
+        "mention_rate": 100.0,
+        "citation_rate": 16.7,
+        "score": 75.0,
+        "sentiment": {
+          "positive": 3,
+          "negative": 0,
+          "neutral": 3
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 46.2
+      },
+      "Semrush": {
+        "mentions": 4,
+        "answers_with_mention": 4,
+        "citations": 1,
+        "mention_rate": 66.7,
+        "citation_rate": 16.7,
+        "score": 51.7,
+        "sentiment": {
+          "positive": 2,
+          "negative": 0,
+          "neutral": 2
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 30.8
+      }
+    },
+    "by_engine": {
+      "ChatGPT": {
+        "answers": 2,
+        "mentioned": 2,
+        "cited": 1
+      },
+      "Gemini": {
+        "answers": 1,
+        "mentioned": 0,
+        "cited": 0
+      },
+      "Google AI": {
+        "answers": 1,
+        "mentioned": 0,
+        "cited": 0
+      },
+      "Perplexity": {
+        "answers": 2,
+        "mentioned": 1,
+        "cited": 0
+      }
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "brand": "Vector Insight Global",
+    "competitors": [
+      "HubSpot",
+      "Semrush"
+    ],
+    "answers": 7,
+    "stats": {
+      "Vector Insight Global": {
+        "mentions": 4,
+        "answers_with_mention": 4,
+        "citations": 2,
+        "mention_rate": 57.1,
+        "citation_rate": 28.6,
+        "score": 48.6,
+        "sentiment": {
+          "positive": 2,
+          "negative": 0,
+          "neutral": 2
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 26.7
+      },
+      "HubSpot": {
+        "mentions": 7,
+        "answers_with_mention": 7,
+        "citations": 2,
+        "mention_rate": 100.0,
+        "citation_rate": 28.6,
+        "score": 78.6,
+        "sentiment": {
+          "positive": 3,
+          "negative": 0,
+          "neutral": 4
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 46.7
+      },
+      "Semrush": {
+        "mentions": 4,
+        "answers_with_mention": 4,
+        "citations": 1,
+        "mention_rate": 57.1,
+        "citation_rate": 14.3,
+        "score": 44.3,
+        "sentiment": {
+          "positive": 2,
+          "negative": 0,
+          "neutral": 2
+        },
+        "sentiment_label": "positive",
+        "share_of_voice": 26.7
+      }
+    },
+    "by_engine": {
+      "ChatGPT": {
+        "answers": 3,
+        "mentioned": 3,
+        "cited": 2
+      },
+      "Gemini": {
+        "answers": 1,
+        "mentioned": 0,
+        "cited": 0
+      },
+      "Google AI": {
+        "answers": 1,
+        "mentioned": 0,
+        "cited": 0
+      },
+      "Perplexity": {
+        "answers": 2,
+        "mentioned": 1,
+        "cited": 0
+      }
+    }
+  }
+]
